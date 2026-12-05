@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Title } from '@angular/platform-browser';
+import { PageMeta } from './shared/page-meta';
 import { SearchOpener } from './search/search-opener';
 
 /** A few pages most visitors are after, offered when a link went nowhere. */
@@ -342,6 +342,9 @@ export class NotFound {
   protected readonly popular = POPULAR;
 
   constructor() {
-    inject(Title).setTitle('Page not found · lighthouse-soft-navigation');
+    inject(PageMeta).set({
+      title: 'Page not found · lighthouse-soft-navigation',
+      path: null,
+    });
   }
 }

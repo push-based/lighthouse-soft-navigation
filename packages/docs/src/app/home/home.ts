@@ -5,11 +5,11 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Meta, Title } from '@angular/platform-browser';
 import { ALL_DOC_PAGES } from '../docs/nav';
 import { HeroScene } from './hero-scene';
 import { Reveal } from '../shared/reveal';
 import { Tilt } from '../shared/tilt';
+import { PageMeta } from '../shared/page-meta';
 import { PACKAGE_VERSION } from '../../content/version.generated';
 
 /** The code in the hero, as the copy button hands it out. */
@@ -58,11 +58,7 @@ export class Home {
       'lighthouse-soft-navigation · Soft navigations, measured as navigations';
     const description =
       'Measure soft navigations as navigation steps of a Lighthouse user flow, with FCP, LCP and a Performance score, on stock Lighthouse.';
-    const meta = inject(Meta);
-    inject(Title).setTitle(title);
-    meta.updateTag({ name: 'description', content: description });
-    meta.updateTag({ property: 'og:title', content: title });
-    meta.updateTag({ property: 'og:description', content: description });
+    inject(PageMeta).set({ title, description, path: '/' });
   }
 
   async copySnippet() {

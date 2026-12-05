@@ -22,6 +22,7 @@
       media="(prefers-color-scheme: dark)"
     />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="lighthouse-soft-navigation" />
     <meta
       property="og:title"
@@ -35,6 +36,7 @@
       property="og:image"
       content="https://push-based.github.io/lighthouse-soft-navigation/og-image.png"
     />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -42,8 +44,54 @@
       content="lighthouse-soft-navigation: soft navigations, measured as navigations"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" href="favicon.png" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta
+      name="twitter:title"
+      content="lighthouse-soft-navigation · Soft navigations, measured as navigations"
+    />
+    <meta
+      name="twitter:description"
+      content="Measure soft navigations as navigation steps of a Lighthouse user flow, with FCP, LCP and a Performance score, on stock Lighthouse."
+    />
+    <meta
+      name="twitter:image"
+      content="https://push-based.github.io/lighthouse-soft-navigation/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="lighthouse-soft-navigation: soft navigations, measured as navigations"
+    />
+    <!--
+      Icon URLs are absolute: link-preview scrapers often ignore <base href>, and
+      the domain root has no /favicon.ico to fall back to for a project site.
+    -->
+    <link
+      rel="icon"
+      href="https://push-based.github.io/lighthouse-soft-navigation/favicon.ico"
+      sizes="16x16 32x32 48x48"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="https://push-based.github.io/lighthouse-soft-navigation/images/mark.svg"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="96x96"
+      href="https://push-based.github.io/lighthouse-soft-navigation/favicon-96.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="https://push-based.github.io/lighthouse-soft-navigation/favicon-48.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="https://push-based.github.io/lighthouse-soft-navigation/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="site.webmanifest" />
     <script>
       // Apply a stored theme before the first paint so the page never flashes the wrong one.
       try {

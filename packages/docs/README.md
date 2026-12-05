@@ -38,6 +38,8 @@ The site follows the system colour scheme and offers a toggle in the header; the
 
 `node packages/docs/scripts/og-image.mjs` renders `public/og-image.png` from an HTML version of the landing page hero. Run it after changing the hero's look.
 
+`node packages/docs/scripts/icons.mjs` renders the favicons (`favicon.ico`, `favicon-48.png`, `favicon-96.png`), the manifest icons (`icon-192.png`, `icon-512.png`) and `apple-touch-icon.png` in `public/` from `public/images/mark.svg`. Run it after changing the mark.
+
 The mark in `public/images/mark.svg`, the favicon and the touch icon are the user-flow ones.
 
 ## Example report
