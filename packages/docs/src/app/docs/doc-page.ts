@@ -14,7 +14,8 @@ import {
 } from '@angular/core';
 import { Location } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
-import { DomSanitizer, Meta, Title } from '@angular/platform-browser';
+import { DomSanitizer } from '@angular/platform-browser';
+import { PageMeta, siteUrl } from '../shared/page-meta';
 import { ResolvedDoc } from './doc.resolver';
 import { revealOnScroll } from '../shared/reveal';
 
@@ -62,8 +63,7 @@ const ACTIVE_SLACK = 32;
 })
 export class DocPage {
   private readonly sanitizer = inject(DomSanitizer);
-  private readonly title = inject(Title);
-  private readonly meta = inject(Meta);
+  private readonly pageMeta = inject(PageMeta);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
   private readonly document = inject(DOCUMENT);
@@ -543,15 +543,10 @@ export class DocPage {
 
     effect(() => {
       const { page } = this.doc();
-      this.title.setTitle(`${page.title} · lighthouse-soft-navigation`);
-      this.meta.updateTag({ name: 'description', content: page.description });
-      this.meta.updateTag({
-        property: 'og:title',
-        content: `${page.title} · lighthouse-soft-navigation`,
-      });
-      this.meta.updateTag({
-        property: 'og:description',
-        content: page.description,
+      this.pageMeta.set({
+        title: `${page.title} · lighthouse-soft-navigation`,
+        description: page.description,
+        path: page.path,
       });
       this.setBreadcrumbData();
     });
@@ -759,7 +754,6 @@ export class DocPage {
   private setBreadcrumbData() {
     const { page } = this.doc();
     const head = this.document.head;
-    const base = 'https://push-based.github.io/lighthouse-soft-navigation';
     const items = [
       { name: 'Docs', path: '/docs' },
       { name: page.section.title, path: this.sectionPath().join('/') },
@@ -779,7 +773,7 @@ export class DocPage {
         '@type': 'ListItem',
         position: i + 1,
         name: item.name,
-        item: base + item.path,
+        item: siteUrl(item.path),
       })),
     });
   }

@@ -1,0 +1,15 @@
+{
+  "name": "lighthouse-soft-navigation",
+  "short_name": "soft-nav",
+  "description": "Measure soft navigations as navigation steps of a Lighthouse user flow, with FCP, LCP and a Performance score, on stock Lighthouse.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#0D121C",
+  "theme_color": "#0D121C",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "images/mark.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
